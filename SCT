@@ -1,0 +1,33 @@
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+# Step 1: Load the dataset
+df = pd.read_csv("Food_Nutrition_Dataset.csv")
+
+# Step 2: Fill missing values (just in case)
+df.fillna(0, inplace=True)
+
+# Step 3: Group by category and calculate average calories
+avg_calories = df.groupby("category")["calories"].mean().sort_values(ascending=False)
+
+# Step 4: Set up a larger figure to give space between labels
+plt.figure(figsize=(12, 18))  # Wider and taller for better spacing
+
+# Step 5: Create the horizontal bar chart
+sns.barplot(
+    x=avg_calories.values,
+    y=avg_calories.index,
+    palette="viridis"
+)
+
+# Step 6: Add titles and labels
+plt.title("Average Calories per Food Category", fontsize=16)
+plt.xlabel("Average Calories", fontsize=12)
+plt.ylabel("Food Category", fontsize=12)
+
+# Step 7: Adjust layout for spacing
+plt.tight_layout()
+
+# Step 8: Show the chart
+plt.show()
